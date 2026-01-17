@@ -1,0 +1,25 @@
+.set-selector {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.set-selector button {
+  padding: 10px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.set-selector button:hover {
+  border-color: #d1d5db;
+}
+
+.set-selector button.active {
+  background-color: #f3e8ff;
+  border-color: #e9d5ff;
+  color: #7c3aed;
+}

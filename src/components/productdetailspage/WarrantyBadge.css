@@ -1,0 +1,29 @@
+.warranty-badge {
+  background-color: #fce7f3;
+  border: 1px solid #fbcfe8;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.warranty-check {
+  color: #ec4899;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warranty-content strong {
+  display: block;
+  color: #831843;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.warranty-content p {
+  color: #9f1239;
+  font-size: 12px;
+  margin: 0;
+}

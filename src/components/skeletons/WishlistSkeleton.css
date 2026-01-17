@@ -1,0 +1,87 @@
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+/* ===== CARD ===== */
+.wishlist-skeleton-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+}
+
+/* ===== BASE SKELETON STYLE ===== */
+.skeleton {
+  background: linear-gradient(90deg, #e6e6e6 25%, #f2f2f2 37%, #e6e6e6 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.2s infinite linear;
+  border-radius: 8px;
+}
+
+/* ===== IMAGE ===== */
+.wishlist-skeleton-img {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+/* ===== CONTENT ===== */
+.wishlist-skeleton-info {
+  flex: 1;
+}
+
+/* title */
+.wishlist-skeleton-line.lg {
+  height: 16px;
+  width: 65%;
+  margin-bottom: 12px;
+}
+
+/* price */
+.wishlist-skeleton-line.sm {
+  height: 14px;
+  width: 30%;
+  margin-bottom: 18px;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.wishlist-skeleton-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.wishlist-skeleton-btn {
+  height: 36px;
+  width: 120px;
+  border-radius: 8px;
+}
+
+/* ===== REMOVE ICON ===== */
+.wishlist-skeleton-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .wishlist-skeleton-item {
+    flex-direction: column;
+  }
+
+  .wishlist-skeleton-img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .wishlist-skeleton-btn {
+    width: 100px;
+  }
+}

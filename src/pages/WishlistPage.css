@@ -1,0 +1,22 @@
+.wishlist-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.wishlist-title {
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.wishlist-list {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.wishlist-empty {
+  padding: 40px;
+  text-align: center;
+  color: #777;
+}

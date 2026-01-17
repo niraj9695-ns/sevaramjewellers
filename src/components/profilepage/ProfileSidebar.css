@@ -1,0 +1,96 @@
+.profile-sidebar {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  height: fit-content;
+}
+
+.profile-header {
+  margin-bottom: 32px;
+}
+
+.profile-header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.profile-header p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: #f9fafb;
+}
+
+.nav-item.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.nav-item.active .nav-icon {
+  color: #2563eb;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  color: #4b5563;
+}
+
+.logout {
+  margin-top: 12px;
+}
+
+.logout:hover {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+.logout:hover .nav-icon {
+  color: #b91c1c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-sidebar {
+    padding: 20px;
+  }
+
+  .profile-header {
+    margin-bottom: 24px;
+  }
+}
+
+.profile-email {
+  color: #6b7280;
+  font-size: 14px;
+}
+.profile-header p {
+  margin: 2px 0;
+}

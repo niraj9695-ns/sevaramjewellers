@@ -1,0 +1,56 @@
+.review-carousel {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.nav-button {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.nav-button:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.review-header strong {
+  font-size: 14px;
+  color: #111827;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+}

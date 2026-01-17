@@ -1,0 +1,31 @@
+/* ROOT – fully isolated */
+#sj-collection-banner-root {
+  width: 100%;
+  height: auto !important;
+  margin: 40px 0;
+  padding: 0;
+
+  display: block !important;
+  position: relative;
+
+  line-height: 0; /* removes image gaps */
+  cursor: pointer;
+
+  /* Neutralize parent influence */
+  min-height: unset !important;
+  align-items: unset !important;
+  justify-content: unset !important;
+}
+
+/* IMAGE – show FULL image, no cropping */
+#sj-collection-banner-root .sj-collection-banner-img {
+  width: 100% !important;
+  height: auto !important;
+
+  display: block !important;
+
+  object-fit: initial !important;
+  max-height: none !important;
+
+  border-radius: 12px;
+}

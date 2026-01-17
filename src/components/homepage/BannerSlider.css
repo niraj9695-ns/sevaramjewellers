@@ -1,0 +1,83 @@
+/* Container */
+.banner-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+/* Sliding Track */
+.banner-track {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+
+/* Each Slide */
+.banner-slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Banner Image */
+.banner-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain; /* IMPORTANT: show full image */
+  display: block;
+}
+
+/* Dots */
+.banner-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #d8cfc7;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #8b6f47;
+  width: 18px;
+  border-radius: 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .banner-slide img {
+    max-height: 420px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .banner-slide img {
+    max-height: 300px;
+  }
+
+  .banner-dots {
+    bottom: 10px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .banner-slide img {
+    max-height: 240px;
+  }
+}

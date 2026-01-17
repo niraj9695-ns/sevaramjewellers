@@ -1,0 +1,49 @@
+/* Root */
+.pp-root {
+  min-height: 100vh;
+  /* background-color: #fffbeb; */
+}
+
+/* Layout */
+.pp-layout {
+  max-width: 1200px;
+  /* margin: 0 auto; */
+  margin: 24px auto 0; /* 👈 TOP SPACE ADDED */
+  padding: 16px;
+  display: flex;
+  gap: 24px;
+}
+
+/* Sidebar */
+.pp-sidebar {
+  width: 320px;
+}
+
+/* Content */
+.pp-content {
+  flex: 1;
+}
+
+/* MOBILE BEHAVIOR */
+@media (max-width: 768px) {
+  .pp-layout {
+    padding: 0;
+    flex-direction: column;
+  }
+
+  .pp-sidebar {
+    width: 100%;
+  }
+
+  /* Hide menu when a tab is opened */
+  .pp-hide-mobile {
+    display: none;
+  }
+
+  /* Full-screen content */
+  .pp-mobile-full {
+    min-height: 100vh;
+    padding: 16px;
+    /* background-color: #fffbeb; */
+  }
+}

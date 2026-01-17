@@ -1,0 +1,37 @@
+.gift-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.gift-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.gift-option-btn:hover {
+  border-color: #333;
+  background: #fafafa;
+}
+
+@media (max-width: 640px) {
+  .gift-options {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-option-btn {
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+  }
+}

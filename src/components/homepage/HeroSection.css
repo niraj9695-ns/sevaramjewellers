@@ -1,0 +1,184 @@
+.hero-section {
+  background: linear-gradient(135deg, #f5e6d3 0%, #e8d4be 50%, #d9c4ac 100%);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  background-image: url("https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1600");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: overlay;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to right,
+    rgba(245, 230, 211, 0.9) 0%,
+    rgba(245, 230, 211, 0.3) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 100px;
+}
+
+.hero-text {
+  text-align: right;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: -10px;
+  margin: 0;
+  line-height: 1;
+}
+
+.silver-text {
+  font-size: 48px;
+  color: #8b6f47;
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: -8px;
+}
+
+.boys-bali {
+  font-size: 72px;
+  color: #5c4033;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.discount {
+  font-size: 120px;
+  color: #d4af37;
+  font-weight: 700;
+  line-height: 0.9;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.off-text {
+  font-size: 84px;
+  color: #5c4033;
+  font-weight: 700;
+  margin-top: -20px;
+}
+
+.hero-badge {
+  background: rgba(92, 64, 51, 0.85);
+  padding: 20px 40px;
+  border-radius: 16px;
+  margin-top: 24px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+
+.prepaid-text {
+  font-size: 32px;
+  color: #fff;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.orders-text {
+  font-size: 40px;
+  color: #fff;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    min-height: 400px;
+    padding: 32px;
+    justify-content: center;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    justify-content: center;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .silver-text {
+    font-size: 36px;
+  }
+
+  .boys-bali {
+    font-size: 56px;
+  }
+
+  .discount {
+    font-size: 90px;
+  }
+
+  .off-text {
+    font-size: 64px;
+  }
+
+  .prepaid-text {
+    font-size: 24px;
+  }
+
+  .orders-text {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 320px;
+    padding: 24px 16px;
+    background-image: url("https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=800");
+  }
+
+  .silver-text {
+    font-size: 28px;
+  }
+
+  .boys-bali {
+    font-size: 42px;
+  }
+
+  .discount {
+    font-size: 64px;
+  }
+
+  .off-text {
+    font-size: 48px;
+  }
+
+  .hero-badge {
+    padding: 16px 32px;
+    margin-top: 16px;
+  }
+
+  .prepaid-text {
+    font-size: 18px;
+  }
+
+  .orders-text {
+    font-size: 24px;
+  }
+}

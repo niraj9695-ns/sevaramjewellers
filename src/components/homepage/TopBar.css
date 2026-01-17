@@ -1,0 +1,39 @@
+.top-bar {
+  background-color: #e8dcc4;
+  padding: 8px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.social-links {
+  display: flex;
+  gap: 24px;
+}
+
+.social-links a {
+  color: #333;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #8b6f47;
+}
+
+.social-icon {
+  font-style: normal;
+}
+
+.welcome-text {
+  color: #333;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    display: none;
+  }
+}
