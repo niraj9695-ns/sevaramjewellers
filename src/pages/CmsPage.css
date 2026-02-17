@@ -1,0 +1,65 @@
+/* Root Wrapper */
+#cms-page-root {
+  max-width: 920px;
+  margin: 100px auto;
+  padding: 0 24px;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Title */
+#cms-page-root .cms-page-title {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 400;
+  color: #111;
+  margin-bottom: 50px;
+}
+
+/* Content Wrapper */
+#cms-page-root .cms-page-content {
+  text-align: left;
+}
+
+/* Paragraphs */
+#cms-page-root .cms-page-content p {
+  max-width: 720px;
+  margin: 0 auto 28px auto;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #666;
+}
+
+/* Sub headings */
+#cms-page-root .cms-page-content h2,
+#cms-page-root .cms-page-content h3 {
+  max-width: 720px;
+  margin: 60px auto 20px auto;
+  font-size: 21px;
+  font-weight: 600;
+  color: #111;
+  text-align: left;
+}
+
+/* Lists */
+#cms-page-root .cms-page-content ul,
+#cms-page-root .cms-page-content ol {
+  max-width: 720px;
+  margin: 0 auto 28px auto;
+  padding-left: 22px;
+  text-align: left;
+  color: #666;
+}
+
+#cms-page-root .cms-page-content li {
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+/* Loading & Error */
+#cms-loading,
+#cms-not-found {
+  text-align: center;
+  padding: 140px 20px;
+  font-size: 18px;
+  color: #666;
+}

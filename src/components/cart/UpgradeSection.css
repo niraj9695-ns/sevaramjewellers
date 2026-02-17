@@ -92,3 +92,62 @@
 .upgrade-nav-btn:hover {
   color: #000;
 }
+.upgrade-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Skeleton Loader */
+
+.skeleton {
+  pointer-events: none;
+}
+
+.skeleton-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 6px;
+  background: #e0e0e0;
+}
+
+.skeleton-info {
+  flex: 1;
+}
+
+.skeleton-line {
+  height: 12px;
+  background: #e0e0e0;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* -------------------------------- */
+/* Fade + Slide Animation */
+/* -------------------------------- */
+
+.upgrade-products.animated {
+  animation: slideFade 0.45s ease-in-out;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

@@ -100,3 +100,146 @@
     padding: 16px;
   }
 }
+
+/* ================= MOBILE FILTER SYSTEM ================= */
+
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #8b2c9e;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+/* Overlay */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+/* Close button */
+.filter-close-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+@media (max-width: 768px) {
+
+  .mobile-filter-btn {
+    display: inline-flex;
+  }
+
+  .filter-close-btn {
+    display: block;
+  }
+
+  .plp-filter {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 85%;
+    max-width: 340px;
+    background: #fff;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    overflow-y: auto;
+  }
+
+  .plp-filter.open {
+    transform: translateX(0);
+  }
+}
+/* Mobile filter button */
+.mobile-filter-btn {
+  display: none;
+  background: #8b2c9e;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Overlay */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 999;
+}
+
+/* Close button */
+.filter-close-btn {
+  display: none;
+  background: none;
+  border: none;
+}
+
+/* Mobile drawer */
+@media (max-width: 768px) {
+
+  .mobile-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-close-btn {
+    display: block;
+  }
+
+  .plp-filter {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 85%;
+    max-width: 340px;
+    background: #fff;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    overflow-y: auto;
+  }
+
+  .plp-filter.open {
+    transform: translateX(0);
+  }
+}
+
+/* Apply Filters button */
+.filter-apply-wrapper {
+  margin-top: auto;
+  padding: 14px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  position: sticky;
+  bottom: 0;
+}
+
+.filter-apply-btn {
+  width: 100%;
+  padding: 12px;
+  background: #8b2c9e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+

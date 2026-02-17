@@ -1,7 +1,7 @@
 .footer {
-  background: #f5e7d1;
+  background: #65241f;
   padding: 60px 24px 24px;
-  color: #5f5f5f;
+  color: #f1dbbf;
   font-size: 15px;
 }
 
@@ -40,7 +40,7 @@
 
 .footer-contact h4 {
   font-size: 18px;
-  color: #1f2937;
+  color: #f1dbbf;
   margin-bottom: 16px;
   text-decoration: underline;
 }
@@ -58,7 +58,7 @@
 }
 
 .footer-link span {
-  color: #5f5f5f;
+  color: #f1dbbf;
   font-size: 14px;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .footer-social svg:hover {
-  background: #2c2c2c;
+  background: #bb8a4b;
   color: #fff;
 }
 
@@ -92,7 +92,7 @@
 .footer-bottom {
   text-align: center;
   font-size: 14px;
-  color: #6b6b6b;
+  color: #f1dbbf;
   border-top: 1px solid #e2d5bf;
   padding-top: 16px;
 }

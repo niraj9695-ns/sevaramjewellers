@@ -1,0 +1,130 @@
+/* ===== Coupon Section Container ===== */
+.coupon-section {
+  background: #faf7f3;
+  border: 1.5px dashed #d4b895;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+/* ===== Header ===== */
+.coupon-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.coupon-header svg {
+  color: #b45309;
+}
+
+.coupon-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #7c2d12;
+}
+
+/* ===== Input Area ===== */
+.coupon-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Input + Button Row ===== */
+.coupon-input-row {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+/* Input */
+.coupon-input-row input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.coupon-input-row input::placeholder {
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.coupon-input-row input:focus {
+  background: #fafafa;
+}
+
+/* Button */
+.coupon-input-row button {
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 22px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.coupon-input-row button:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+}
+
+.coupon-input-row button:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Applied Coupon ===== */
+.coupon-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.coupon-applied p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #065f46;
+}
+
+/* Remove Button */
+.coupon-applied button {
+  background: none;
+  border: none;
+  color: #16a34a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.coupon-applied button:hover {
+  color: #047857;
+}
+
+/* ===== Message ===== */
+.coupon-message {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.coupon-message.success {
+  color: #16a34a;
+}
+
+.coupon-message.error {
+  color: #dc2626;
+}

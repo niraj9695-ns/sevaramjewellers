@@ -10,6 +10,10 @@ import ProfilePage from "../pages/ProfilePage";
 import ProductDetailsPage from "../pages/ProductDetailsPage";
 import CartPage from "../pages/CartPage"; // ✅ ADD THIS
 import WishlistPage from "../pages/WishlistPage";
+import Checkout from  "../pages/Checkout";
+import CmsPage from "../pages/CmsPage";
+import BlogDetailsPage from "../pages/BlogDetailsPage";
+import BlogsPage from "../pages/BlogsPage";
 
 export default function PublicRoutes() {
   return (
@@ -33,6 +37,14 @@ export default function PublicRoutes() {
         <Route path="/profile" element={<ProfilePage />} />
         {/* wishlist */}
         <Route path="/wishlist" element={<WishlistPage />} />
+        {/* Checkout */}
+        <Route path="/checkout" element={<Checkout />} />
+        {/* CMS Pages */}
+        <Route path="/cms/:id" element={<CmsPage />} />
+        {/* Blogs */}
+        <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/blogs/:slug" element={<BlogDetailsPage />} />
+
       </Routes>
 
       <Footer />

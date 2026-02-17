@@ -4,15 +4,15 @@
   overflow: hidden;
 }
 
-/* Container */
+/* ================= CONTAINER ================= */
 .carousel-container {
   max-width: 1400px;
   margin: 0 auto;
-  overflow: hidden; /* hide scrollbar */
+  overflow: hidden;
   position: relative;
 }
 
-/* Track with animation */
+/* ================= TRACK ================= */
 .carousel-track {
   display: flex;
   gap: 20px;
@@ -20,15 +20,15 @@
   animation: scroll 30s linear infinite;
 }
 
-/* Pause on hover (optional but nice UX) */
+/* Pause on hover */
 .carousel-container:hover .carousel-track {
   animation-play-state: paused;
 }
 
-/* Card */
+/* ================= CARD ================= */
 .category-card {
   flex: 0 0 auto;
-  width: 150px; /* reduced */
+  width: 150px;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -37,10 +37,10 @@
   transform: translateY(-6px);
 }
 
-/* Image */
+/* ================= IMAGE ================= */
 .category-image {
   width: 150px;
-  height: 150px; /* reduced */
+  height: 150px;
   border-radius: 20px;
   overflow: hidden;
   background: linear-gradient(135deg, #c4a4a4 0%, #b89898 100%);
@@ -59,7 +59,7 @@
   transform: scale(1.08);
 }
 
-/* Text */
+/* ================= TEXT ================= */
 .category-name {
   font-size: 12px;
   font-weight: 600;
@@ -70,7 +70,7 @@
   letter-spacing: 0.4px;
 }
 
-/* Infinite scroll animation */
+/* ================= ANIMATION ================= */
 @keyframes scroll {
   0% {
     transform: translateX(0);
@@ -80,28 +80,39 @@
   }
 }
 
-/* Mobile */
+/* ================================================= */
+/* ================= MOBILE VIEW ONLY =============== */
+/* ================================================= */
 @media (max-width: 768px) {
   .category-carousel {
-    padding: 28px 16px;
+    padding: 18px 14px;
   }
 
   .carousel-track {
-    gap: 14px;
-    animation-duration: 22s;
+    gap: 12px;               /* tighter spacing */
+    animation-duration: 24s; /* smoother */
   }
 
   .category-card {
-    width: 120px;
+    width: 92px;             /* 🔥 smaller like image */
   }
 
   .category-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 16px;
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;     /* matches reference */
+    margin-bottom: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .category-card:hover {
+    transform: none;         /* mobile: no jump */
   }
 
   .category-name {
-    font-size: 11px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25px;
+    line-height: 1.2;
   }
 }

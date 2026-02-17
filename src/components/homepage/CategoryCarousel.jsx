@@ -4,7 +4,7 @@ import axios from "axios";
 import "./CategoryCarousel.css";
 
 const SUB_CATEGORY_API =
-  "https://sevaramjewellers.com/api/admin/sub-categories";
+  "https://sevaramjewellers.com/sevaramjwellers/api/admin/sub-categories";
 
 function CategoryCarousel() {
   const [categories, setCategories] = useState([]);

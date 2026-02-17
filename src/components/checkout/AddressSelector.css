@@ -1,0 +1,81 @@
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.address-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+.address-card:hover {
+  border-color: #d1d5db;
+}
+
+.address-card.active {
+  border-color: #000;
+  background: #f9fafb;
+}
+
+.address-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.address-left {
+  display: flex;
+  gap: 12px;
+}
+
+.pin-icon {
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+.address-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.address-name-row h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.default-badge {
+  font-size: 11px;
+  background: #000;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.address-text {
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+.check-icon {
+  color: #000;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .address-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .check-icon {
+    align-self: flex-end;
+  }
+}

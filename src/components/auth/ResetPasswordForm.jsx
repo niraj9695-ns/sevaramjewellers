@@ -43,7 +43,7 @@ export default function ResetPasswordForm({ email, onSwitchToLogin }) {
 
     try {
       const res = await fetch(
-        "https://sevaramjewellers.com/api/reset-password",
+        "https://sevaramjewellers.com/sevaramjwellers/api/reset-password",
         {
           method: "POST",
           headers: {

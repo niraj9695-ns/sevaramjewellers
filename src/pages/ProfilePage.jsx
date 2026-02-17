@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 import ProfileSidebar from "../components/profilepage/ProfileSidebar";
@@ -9,28 +10,30 @@ import CustomerSupport from "../components/profilepage/CustomerSupport";
 
 import "./ProfilePage.css";
 
-const BASE_URL = "https://www.sevaramjewellers.com/api";
+const BASE_URL = "https://sevaramjewellers.com/sevaramjwellers/api";
 
 export default function ProfilePage() {
-  // null = menu view (mobile)
   const [activeTab, setActiveTab] = useState(null);
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const navigate = useNavigate();
+
   /* ================= FETCH PROFILE ================= */
   useEffect(() => {
     const fetchProfile = async () => {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        navigate("/login");
+        return;
+      }
+
       try {
         setLoading(true);
         setError(null);
-
-        const token = localStorage.getItem("token");
-
-        if (!token) {
-          throw new Error("User not authenticated");
-        }
 
         const res = await axios.get(`${BASE_URL}/profile`, {
           headers: {
@@ -41,14 +44,20 @@ export default function ProfilePage() {
         setUser(res.data);
       } catch (err) {
         console.error("Profile fetch error:", err);
-        setError("Failed to load profile");
+
+        if (err.response?.status === 401 || err.response?.status === 403) {
+          localStorage.removeItem("token");
+          navigate("/login");
+        } else {
+          setError("Failed to load profile");
+        }
       } finally {
         setLoading(false);
       }
     };
 
     fetchProfile();
-  }, []);
+  }, [navigate]);
 
   /* ================= RENDER RIGHT CONTENT ================= */
   const renderContent = () => {
@@ -102,7 +111,9 @@ export default function ProfilePage() {
 
         {/* RIGHT CONTENT */}
         {activeTab && (
-          <main className="pp-content pp-mobile-full">{renderContent()}</main>
+          <main className="pp-content pp-mobile-full">
+            {renderContent()}
+          </main>
         )}
       </div>
     </div>

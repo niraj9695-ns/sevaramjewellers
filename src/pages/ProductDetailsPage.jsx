@@ -7,7 +7,7 @@ import ProductInfo from "../components/productdetailspage/ProductInfo";
 import ProductDetailsSkeleton from "../components/skeletons/ProductDetailsSkeleton";
 import "./ProductDetailsPage.css";
 
-const BASE_URL = "https://sevaramjewellers.com/api";
+const BASE_URL = "https://sevaramjewellers.com/sevaramjwellers/api";
 
 function ProductDetailsPage() {
   const { productId } = useParams();

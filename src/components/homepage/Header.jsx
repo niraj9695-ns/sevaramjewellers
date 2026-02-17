@@ -8,9 +8,9 @@ import { useCart } from "../../context/CartContext";
 import TopBar from "./TopBar";
 import "./TopBar.css";
 import "./Header.css";
-import logoImg from "../../images/Sevram Logo.jpg";
+import logoImg from "../../images/severamlogo.png";
 
-const BASE_URL = "https://sevaramjewellers.com/api";
+const BASE_URL = "https://sevaramjewellers.com/sevaramjwellers/api";
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,22 +21,39 @@ function Header() {
   const [isShopOpen, setIsShopOpen] = useState(false);
   const { cartCount } = useCart();
 
+  const [cmsPages, setCmsPages] = useState([]);
+const [isInfoOpen, setIsInfoOpen] = useState(false);
+
+
   const navigate = useNavigate();
 
-  const dropdownRef = useRef(null);
+  const shopDropdownRef = useRef(null);
+const infoDropdownRef = useRef(null);
+
 
   useEffect(() => {
-    function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsShopOpen(false);
-      }
+  function handleClickOutside(event) {
+    if (
+      shopDropdownRef.current &&
+      !shopDropdownRef.current.contains(event.target)
+    ) {
+      setIsShopOpen(false);
     }
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+    if (
+      infoDropdownRef.current &&
+      !infoDropdownRef.current.contains(event.target)
+    ) {
+      setIsInfoOpen(false);
+    }
+  }
+
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, []);
+
 
   /* ================= AUTH CHECK ================= */
   const isLoggedIn = !!localStorage.getItem("token"); // 👈 adjust key if needed
@@ -78,6 +95,22 @@ function Header() {
       setLoadingId(null);
     }
   };
+
+useEffect(() => {
+  axios
+    .get(`${BASE_URL}/admin/cms-pages`)
+    .then((res) => {
+      setCmsPages(Array.isArray(res?.data) ? res.data : []);
+    })
+    .catch(() => setCmsPages([]));
+}, []);
+
+const handleCmsClick = (page) => {
+  navigate(`/cms/${page.id}`);
+  setIsInfoOpen(false);
+  setIsMenuOpen(false);
+};
+
 
   /* ================= NAV HANDLERS ================= */
   const handleProfileClick = () => {
@@ -133,8 +166,8 @@ function Header() {
           <div className="logo" onClick={() => navigate("/")}>
             <img src={logoImg} alt="Sevaram Jewellers" />
             <div className="logo-text">
-              <span className="logo-name">Sevaram</span>
-              <span className="logo-tagline">JEWELLERS</span>
+              <span className="logo-name">SP JEWELLERS </span>
+              <span className="logo-tagline">ESTD 1949</span>
             </div>
           </div>
 
@@ -146,7 +179,7 @@ function Header() {
 
             {/* Shop By Category */}
             <div
-              ref={dropdownRef}
+              ref={shopDropdownRef}
               className={`dropdown shop-dropdown ${isShopOpen ? "open" : ""}`}
             >
               <span
@@ -209,9 +242,36 @@ function Header() {
             <Link to="/productcatlog" className="nav-link">
               Bestsellers
             </Link>
-            <Link to="/track-order" className="nav-link">
-              Track Your Order
-            </Link>
+            {/* <Link to="/blogs" className="nav-link">
+              Blog
+            </Link> */}
+            <div 
+            ref={infoDropdownRef}
+            className={`dropdown info-dropdown ${isInfoOpen ? "open" : ""}`}>
+  <span
+    className="nav-link dropdown-link"
+    onClick={() => setIsInfoOpen((prev) => !prev)}
+  >
+    Info <ChevronDown size={16} />
+  </span>
+
+  <div className="dropdown-menu-custom">
+    {cmsPages.length === 0 && (
+      <div className="subcategory-muted">No pages found</div>
+    )}
+
+    {cmsPages.map((page) => (
+      <div
+        key={page.id}
+        className="subcategory-item"
+        onClick={() => handleCmsClick(page)}
+      >
+        {page.title}
+      </div>
+    ))}
+  </div>
+</div>
+
           </nav>
 
           {/* Header Actions */}

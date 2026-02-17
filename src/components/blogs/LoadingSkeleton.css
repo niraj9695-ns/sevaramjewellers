@@ -1,0 +1,16 @@
+.skeleton-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:24px;
+}
+.skeleton-card{
+height:320px;
+border-radius:14px;
+background:#eee;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{opacity:.6}
+50%{opacity:1}
+100%{opacity:.6}
+}

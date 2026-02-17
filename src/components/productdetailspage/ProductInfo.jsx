@@ -13,8 +13,8 @@ import ShippingDetails from "./ShippingDetails";
 import PairsWellWith from "./PairsWellWith";
 import "./ProductInfo.css";
 
-const CART_URL = "https://www.sevaramjewellers.com/api/cart";
-const WISHLIST_URL = "https://www.sevaramjewellers.com/api/wishlist";
+const CART_URL = "https://www.sevaramjewellers.com/sevaramjwellers/api/cart";
+const WISHLIST_URL = "https://www.sevaramjewellers.com/sevaramjwellers/api/wishlist";
 
 function ProductInfo({ product }) {
   const [selectedSet, setSelectedSet] = useState("1 Pcs");

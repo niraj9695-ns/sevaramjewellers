@@ -3,14 +3,13 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./CollectionBanner.css";
 
-const BASE_URL = "https://www.sevaramjewellers.com";
+const BASE_URL = "https://sevaramjewellers.com/sevaramjwellers";
+const COLLECTION_SLUG = "Anklet Collections";
 
 export default function CollectionBanner() {
   const navigate = useNavigate();
   const [collection, setCollection] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const COLLECTION_SLUG = "Anklet Collections";
 
   useEffect(() => {
     fetchCollection();
@@ -30,6 +29,7 @@ export default function CollectionBanner() {
   };
 
   const handleClick = () => {
+    if (!collection?.slug) return;
     navigate(`/collections/${collection.slug}`);
   };
 
@@ -38,13 +38,13 @@ export default function CollectionBanner() {
   return (
     <section
       id="sj-collection-banner-root"
-      className="sj-collection-banner-root"
       onClick={handleClick}
     >
       <img
         src={`${BASE_URL}/${collection.banner_image}`}
         alt={collection.name}
         className="sj-collection-banner-img"
+        loading="lazy"
       />
     </section>
   );

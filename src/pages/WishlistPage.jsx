@@ -7,7 +7,7 @@ import WishlistSkeleton from "../components/skeletons/WishlistSkeleton";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const WISHLIST_API = "https://sevaramjewellers.com/api/wishlist";
+const WISHLIST_API = "https://sevaramjewellers.com/sevaramjwellers/api/wishlist";
 
 function WishlistPage() {
   const [items, setItems] = useState([]);
@@ -55,7 +55,7 @@ function WishlistPage() {
   const handleMoveToCart = async (productId) => {
     try {
       await axios.post(
-        "https://sevaramjewellers.com/api/cart",
+        "https://sevaramjewellers.com/sevaramjwellers/api/cart",
         { product_id: productId, quantity: 1 },
         {
           headers: {

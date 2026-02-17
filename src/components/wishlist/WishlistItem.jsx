@@ -6,12 +6,23 @@ import PLACEHOLDER_IMG from "../../assets/images/placeholder-product.png";
 function WishlistItem({ item, onRemove, onMoveToCart }) {
   const product = item.product;
 
+  // ✅ IMAGE SELECTION LOGIC
+  const image =
+    product?.images?.[0]?.image_url ||
+    (product?.images?.[0]?.image_path
+      ? `https://www.sevaramjewellers.com/${product.images[0].image_path}`
+      : PLACEHOLDER_IMG);
+
   return (
     <div className="wishlist-item">
       <img
-        src={PLACEHOLDER_IMG}
+        src={image}
         alt={product.product_name}
         className="wishlist-img"
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = PLACEHOLDER_IMG;
+        }}
       />
 
       <div className="wishlist-info">

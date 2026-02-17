@@ -2,3 +2,34 @@
   min-height: 100vh;
   background-color: #fff;
 }
+
+/* ================= MOBILE REORDER ================= */
+@media (max-width: 768px) {
+  .homepage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HeroSection (currently 1st) → move to 2nd */
+  .homepage > :nth-child(1) {
+    order: 2;
+  }
+
+  /* CategoryCarousel (currently 2nd) → move to 1st */
+  .homepage > :nth-child(2) {
+    order: 1;
+  }
+
+  /* Rest keep normal flow */
+  .homepage > :nth-child(3) {
+    order: 3;
+  }
+
+  .homepage > :nth-child(4) {
+    order: 4;
+  }
+
+  .homepage > :nth-child(5) {
+    order: 5;
+  }
+}

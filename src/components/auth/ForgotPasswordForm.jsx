@@ -21,7 +21,7 @@ export default function ForgotPasswordForm({ onSwitchToLogin, onOtpSent }) {
 
     try {
       const res = await fetch(
-        "https://sevaramjewellers.com/api/forgot-password",
+        "https://sevaramjewellers.com/sevaramjwellers/api/forgot-password",
         {
           method: "POST",
           headers: {

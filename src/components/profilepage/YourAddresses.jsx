@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import "./YourAddresses.css";
 
-const BASE_URL = "https://www.sevaramjewellers.com/api/addresses";
+const BASE_URL = "https://www.sevaramjewellers.com/sevaramjwellers/api/addresses";
 
 /* =========================
    TOKEN HELPER

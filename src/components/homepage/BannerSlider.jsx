@@ -2,8 +2,9 @@ import { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import "./BannerSlider.css";
 
-const API_URL = "https://sevaramjewellers.com/api/admin/banners";
-const BASE_IMAGE_URL = "https://sevaramjewellers.com/";
+const API_URL =
+  "https://sevaramjewellers.com/sevaramjwellers/api/admin/banners";
+
 const SLIDE_INTERVAL = 4000;
 
 const BannerSlider = () => {
@@ -11,18 +12,28 @@ const BannerSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const intervalRef = useRef(null);
 
+  // Fetch banners
   useEffect(() => {
-    axios.get(API_URL).then((res) => {
-      if (res.data?.status) {
-        const sortedActiveBanners = res.data.data.data
-          .filter((b) => b.is_active === 1)
-          .sort((a, b) => a.position - b.position);
+    const fetchBanners = async () => {
+      try {
+        const res = await axios.get(API_URL);
 
-        setBanners(sortedActiveBanners);
+        if (res.data?.status) {
+          const activeSortedBanners = res.data.data.data
+            .filter((banner) => banner.is_active === 1)
+            .sort((a, b) => a.position - b.position);
+
+          setBanners(activeSortedBanners);
+        }
+      } catch (error) {
+        console.error("Error fetching banners:", error);
       }
-    });
+    };
+
+    fetchBanners();
   }, []);
 
+  // Auto slide
   useEffect(() => {
     if (!banners.length) return;
 
@@ -44,9 +55,13 @@ const BannerSlider = () => {
         }}
       >
         {banners.map((banner) => (
-          <a key={banner.id} href={banner.link} className="banner-slide">
+          <a
+            key={banner.id}
+            href={banner.link}
+            className="banner-slide"
+          >
             <img
-              src={`${BASE_IMAGE_URL}${banner.image}`}
+              src={banner.image_url}   // ✅ FIX HERE
               alt={banner.title}
               loading="lazy"
             />

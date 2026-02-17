@@ -1,31 +1,35 @@
-/* ROOT – fully isolated */
+/* ROOT – fully isolated, no height forcing */
 #sj-collection-banner-root {
   width: 100%;
-  height: auto !important;
   margin: 40px 0;
   padding: 0;
 
-  display: block !important;
+  display: block;
   position: relative;
 
-  line-height: 0; /* removes image gaps */
   cursor: pointer;
+  line-height: 0;
 
-  /* Neutralize parent influence */
+  /* Prevent parent layout interference */
+  height: auto !important;
   min-height: unset !important;
-  align-items: unset !important;
-  justify-content: unset !important;
+  max-height: unset !important;
 }
 
-/* IMAGE – show FULL image, no cropping */
+/* IMAGE – FULL VISIBILITY, NO CROPPING */
 #sj-collection-banner-root .sj-collection-banner-img {
-  width: 100% !important;
-  height: auto !important;
+  width: 100%;
+  height: auto;
 
-  display: block !important;
+  display: block;
 
-  object-fit: initial !important;
-  max-height: none !important;
+  /* 🔑 This is the key */
+  object-fit: contain;
+
+  /* Safety overrides */
+  max-width: 100%;
+  max-height: none;
+  min-height: unset;
 
   border-radius: 12px;
 }

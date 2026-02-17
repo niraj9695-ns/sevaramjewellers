@@ -48,25 +48,24 @@ export default function Footer() {
           <h4>GET IN TOUCH</h4>
 
           <p>
-            Khushbu Jewellers, <br />
-            CYB-5, Khushbu jewellers, Heavy Industrial Area, Heavy Industrial
-            Area Phase II, Basni, Jodhpur, Rajasthan 342005
+            A unit of SEVARAM PRABHUDAS SINDHI SARAF, <br />
+            H.NO. 2-8-55, NEHRU ROAD, KADRABAD, Jalna, Maharashtra, 431203
           </p>
 
           <a href="mailto:info@khushbujewellers.com" className="footer-link">
-            info@khushbujewellers.com
+            info@sevaramjewellers.com
           </a>
 
-          <p className="gst">GST No. 08MQCPS9310R1ZS</p>
+          {/* <p className="gst">GST No. 08MQCPS9310R1ZS</p> */}
 
-          <p>
+          {/* <p>
             (Trade Name: KHUSHBU JEWELLERS,
             <br />
             Legal Name: PIYUSH SONI)
-          </p>
+          </p> */}
 
           <a href="tel:+919116010685" className="footer-link">
-            +91 91160 10685 <span>(10 AM to 8 PM)</span>
+            +91 97652 51222 <span>(10 AM to 8 PM)</span>
           </a>
         </div>
       </div>

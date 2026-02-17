@@ -1,0 +1,102 @@
+/* Animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-check {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.confetti-piece {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: confetti-fall ease-out forwards;
+}
+
+/* Toast */
+.success-wrapper {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+.success-toast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 16px;
+  border: 2px solid #22c55e;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.5s ease-out;
+  max-width: 400px;
+}
+
+.check-icon {
+  animation: pulse-check 0.6s ease-out;
+}
+
+.check-circle {
+  background: #22c55e;
+  border-radius: 999px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-circle svg {
+  color: #ffffff;
+}
+
+.success-toast h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.success-toast p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-top: 4px;
+}

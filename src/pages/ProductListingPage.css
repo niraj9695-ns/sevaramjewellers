@@ -57,3 +57,71 @@
     gap: 16px;
   }
 }
+
+/* Toolbar row for mobile filter + sort */
+
+.plp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Make filter button not full width */
+.mobile-filter-btn {
+  width: auto;
+}
+
+/* Keep dropdown compact */
+.plp-toolbar select,
+.plp-toolbar .sort-dropdown {
+  max-width: 180px;
+}
+
+/* Mobile specific */
+@media (max-width: 768px) {
+  .plp-toolbar {
+    position: sticky;
+    top: 70px; /* below header */
+    background: #fff;
+    z-index: 5;
+    padding: 10px 0;
+  }
+}
+.desktop-only {
+  display: block;
+}
+
+.plp-toolbar {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .plp-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}
+/* Desktop layout: Filter LEFT, Products RIGHT */
+@media (min-width: 1025px) {
+  .page-container {
+    flex-direction: row;
+  }
+
+  .plp-filter {
+    order: 0;
+  }
+
+  .main-content {
+    order: 1;
+  }
+}

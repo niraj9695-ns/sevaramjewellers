@@ -13,7 +13,6 @@
 
 .special-offers-card {
   background: linear-gradient(135deg, #e8c5e8 0%, #f5d5e8 50%, #ffe5f0 100%);
-  background-image: url("https://images.pexels.com/photos/1454172/pexels-photo-1454172.jpeg?auto=compress&cs=tinysrgb&w=600");
   background-size: cover;
   background-position: center;
   background-blend-mode: overlay;
@@ -26,6 +25,7 @@
   overflow: hidden;
 }
 
+
 .special-offers-card::before {
   content: "";
   position: absolute;
@@ -35,9 +35,9 @@
   bottom: 0;
   background: linear-gradient(
     135deg,
-    rgba(232, 197, 232, 0.95) 0%,
-    rgba(245, 213, 232, 0.95) 50%,
-    rgba(255, 229, 240, 0.95) 100%
+    rgba(111, 35, 35, 0.864) 0%,
+    rgba(146, 57, 57, 0.688) 50%,
+    rgba(170, 67, 67, 0.527) 100%
   );
 }
 
@@ -51,7 +51,7 @@
 .products-title {
   font-size: 56px;
   font-weight: 700;
-  color: #4a1a4a;
+  color: #d7cdd7;
   margin: 0;
   line-height: 1;
   margin-bottom: 8px;
@@ -99,7 +99,7 @@
   position: relative;
   width: 100%;
   padding-bottom: 100%;
-  background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+  background: linear-gradient(135deg, #4a1414 0%, #502c2c 100%);
 }
 
 .price-card-image img {
@@ -121,7 +121,7 @@
 }
 
 .price-title {
-  background: linear-gradient(135deg, #2c5f7f 0%, #1a3a4f 100%);
+  background: linear-gradient(135deg, #652121 0%, #932e2e 100%);
   color: #fff;
   padding: 14px 24px;
   border-radius: 32px;

@@ -1,5 +1,5 @@
 .top-bar {
-  background-color: #e8dcc4;
+  background-color: #65241f;
   padding: 8px 48px;
   display: flex;
   justify-content: space-between;
@@ -13,7 +13,7 @@
 }
 
 .social-links a {
-  color: #333;
+  color: #f1dbbf;
   text-decoration: none;
   font-size: 18px;
   transition: color 0.3s ease;
@@ -28,7 +28,7 @@
 }
 
 .welcome-text {
-  color: #333;
+  color: #CCA26D;
   font-weight: 400;
 }
 

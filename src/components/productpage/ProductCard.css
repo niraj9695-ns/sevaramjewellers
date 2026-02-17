@@ -55,8 +55,10 @@
   padding: 12px 24px;
   border: none;
   border-radius: 4px;
-  background: #e8d5f2;
-  color: #8b2c9e;
+  /* background: #e8d5f2;
+  color: #8b2c9e; */
+  background: #65241f;
+  color: #f1dbbf;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;

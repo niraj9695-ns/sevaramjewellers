@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./PairsWellWith.css";
 
-const BASE_URL = "https://www.sevaramjewellers.com/api";
+const BASE_URL = "https://www.sevaramjewellers.com/sevaramjwellers/api";
 const PLACEHOLDER_IMG = "/no-image.png";
 
 function PairsWellWith({ productId }) {

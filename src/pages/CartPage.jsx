@@ -6,11 +6,14 @@ import GiftOptions from "../components/cart/GiftOptions";
 import CartItem from "../components/cart/CartItem";
 import UpgradeSection from "../components/cart/UpgradeSection";
 import CartSummary from "../components/cart/CartSummary";
-import "./CartPage.css";
-import { useCart } from "../context/CartContext";
 import CartSkeleton from "../components/skeletons/CartSkeleton";
 
-const CART_API = "https://www.sevaramjewellers.com/api/cart";
+import "./CartPage.css";
+import { useCart } from "../context/CartContext";
+
+const CART_API =
+  "https://www.sevaramjewellers.com/sevaramjwellers/api/cart";
+
 const PLACEHOLDER_IMG = "/no-image.png";
 
 const upgradeProducts = [
@@ -28,6 +31,7 @@ const upgradeProducts = [
     image:
       "https://images.pexels.com/photos/1472669/pexels-photo-1472669.jpeg?auto=compress&cs=tinysrgb&w=400",
   },
+  
 ];
 
 function CartPage() {
@@ -37,10 +41,9 @@ function CartPage() {
   const [error, setError] = useState(null);
 
   const token = localStorage.getItem("token");
-
   const { setCartCount } = useCart();
 
-  /* ================= FETCH CART (REUSABLE) ================= */
+  /* ================= FETCH CART ================= */
   const fetchCart = useCallback(async () => {
     try {
       setLoading(true);
@@ -52,26 +55,34 @@ function CartPage() {
       });
 
       const items = res?.data?.data?.items || [];
-      const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
-
-      setCartCount(totalQty);
-
       const summaryData = res?.data?.data?.summary || null;
 
-      const mappedItems = items.map((item) => ({
-        id: item.id,
-        productId: item.product_id,
-        name: item.product?.product_name || "Unnamed Product",
-        price: Number(item.price),
-        quantity: item.quantity,
-        image:
-          item.product_image ||
+      // update header cart count
+      const totalQty = items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+      setCartCount(totalQty);
+
+      const mappedItems = items.map((item) => {
+        // ✅ IMAGE FIX (IMPORTANT)
+        const image =
+          item.product_image || // best & full URL
           (item.product?.images?.[0]?.image_path
-            ? `https://www.sevaramjewellers.com/${item.product.images[0].image_path}`
-            : PLACEHOLDER_IMG),
-        stock: item.product?.stock_quantity ?? 0,
-        itemTotal: item.item_total,
-      }));
+            ? `https://www.sevaramjewellers.com/sevaramjwellers/${item.product.images[0].image_path}`
+            : PLACEHOLDER_IMG);
+
+        return {
+          id: item.id,
+          productId: item.product_id,
+          name: item.product?.product_name || "Unnamed Product",
+          price: Number(item.price),
+          quantity: item.quantity,
+          image,
+          stock: item.product?.stock_quantity ?? 0,
+          itemTotal: item.item_total,
+        };
+      });
 
       setCartItems(mappedItems);
       setSummary(summaryData);
@@ -81,7 +92,7 @@ function CartPage() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, setCartCount]);
 
   /* ================= INITIAL LOAD ================= */
   useEffect(() => {
@@ -96,10 +107,11 @@ function CartPage() {
   const handleUpdateQuantity = async (cartItemId, newQuantity) => {
     if (newQuantity < 1) return;
 
-    // Optimistic UI
     setCartItems((items) =>
       items.map((item) =>
-        item.id === cartItemId ? { ...item, quantity: newQuantity } : item
+        item.id === cartItemId
+          ? { ...item, quantity: newQuantity }
+          : item
       )
     );
 
@@ -114,18 +126,18 @@ function CartPage() {
         }
       );
 
-      // ✅ REFRESH CART (sync totals)
       fetchCart();
     } catch (err) {
       console.error("Update quantity failed", err);
-      fetchCart(); // rollback to server truth
+      fetchCart();
     }
   };
 
   /* ================= REMOVE ITEM ================= */
   const handleRemoveItem = async (cartItemId) => {
-    // Optimistic UI
-    setCartItems((items) => items.filter((i) => i.id !== cartItemId));
+    setCartItems((items) =>
+      items.filter((i) => i.id !== cartItemId)
+    );
 
     try {
       await axios.delete(`${CART_API}/${cartItemId}`, {
@@ -134,17 +146,16 @@ function CartPage() {
         },
       });
 
-      // ✅ REFRESH CART (sync totals)
       fetchCart();
     } catch (err) {
       console.error("Remove item failed", err);
       fetchCart();
     }
   };
+  
 
   /* ================= UI STATES ================= */
   if (loading) return <CartSkeleton />;
-
   if (error) return <p style={{ padding: 40 }}>{error}</p>;
 
   return (
@@ -152,14 +163,14 @@ function CartPage() {
       <div className="cart-container">
         <div className="cart-header">
           <h1 className="cart-title">Your cart</h1>
-          <button className="cart-close-btn">
+          {/* <button className="cart-close-btn">
             <X size={24} />
-          </button>
+          </button> */}
         </div>
 
         <div className="cart-content">
           <div className="cart-main">
-            <GiftOptions />
+            {/* <GiftOptions /> */}
 
             <div className="cart-items-header">
               <span>PRODUCT</span>

@@ -1,11 +1,86 @@
 .cart-summary {
   background: #fff;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1.5rem;
   position: sticky;
   top: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
+/* ================= COUPON ================= */
+.coupon-box {
+  background: #faf7f3;
+  border: 1px dashed #d4b895;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.coupon-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b4f2c;
+  margin-bottom: 0.75rem;
+}
+
+.coupon-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.coupon-input-row input {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.coupon-input-row input:focus {
+  border-color: #d4b895;
+}
+
+.coupon-input-row button {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.coupon-input-row button:hover {
+  background: #333;
+}
+
+.coupon-input-row button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.coupon-message {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.coupon-message.success {
+  color: #1a7f37;
+}
+
+.coupon-message.error {
+  color: #c0362c;
+}
+
+/* ================= SUMMARY ================= */
 .cart-summary-row {
   display: flex;
   justify-content: space-between;
